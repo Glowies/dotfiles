@@ -1,0 +1,32 @@
+# ~/.brushrc — managed by chezmoi
+
+{{ if eq .chezmoi.os "darwin" -}}
+export PATH="/opt/homebrew/bin:$PATH"
+alias switch='sudo darwin-rebuild switch --flake ~/.config/nix'
+{{- end }}
+
+{{ if ne .chezmoi.os "windows" -}}
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.pixi/bin:$PATH"
+{{- end }}
+
+export EDITOR=hx VISUAL=hx SUDO_EDITOR=hx
+
+alias lg=lazygit
+alias gu=gitui
+alias c=cargo
+alias v=nvim
+
+y() {
+  local tmp cwd
+  tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+  yazi "$@" --cwd-file="$tmp"
+  if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+    builtin cd -- "$cwd"
+  fi
+  rm -f -- "$tmp"
+}
+
+# starship first: it overwrites PROMPT_COMMAND under brush; direnv and zoxide append to it
+command -v starship >/dev/null && eval "$(starship init bash)"
+command -v direnv   >/dev/null && eval "$(direnv hook bash)"
+command -v zoxide   >/dev/null && eval "$(zoxide init bash)"   # zoxide wants to be last

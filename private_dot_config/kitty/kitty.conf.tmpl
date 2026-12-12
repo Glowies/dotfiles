@@ -1,11 +1,11 @@
 # vim:fileencoding=utf-8:foldmethod=marker
 
 {{ if eq .chezmoi.os "darwin" }}
-shell zsh -c nu
+shell zsh -c ~/.pixi/bin/brush
 {{ else }}
-shell nu
+shell {{ .chezmoi.homeDir }}/.pixi/bin/brush
 {{ end }}
-shell_integration enabled
+shell_integration no-rc
 editor hx
 enabled_layouts tall,fat,stack
 font_family FiraCode Nerd Font Mono

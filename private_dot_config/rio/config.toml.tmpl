@@ -7,9 +7,9 @@ option-as-alt = "both"
 [shell]
 {{ if eq .chezmoi.os "darwin" }}
 program = "zsh"
-args = ["-c", "nu"]
+args = ["-c", "~/.pixi/bin/brush"]
 {{ else }}
-program = "nu"
+program = "brush"
 args = []
 {{ end }}
 
@@ -17,7 +17,7 @@ args = []
 decorations = "Transparent"
 
 [platform]
-windows.shell.program = "nu"
+windows.shell.program = "brush"
 windows.shell.args = []
 
 [bindings]

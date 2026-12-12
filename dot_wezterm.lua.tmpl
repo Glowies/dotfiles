@@ -3,9 +3,9 @@ local config = wezterm.config_builder()
 local action = wezterm.action
 
 {{ if eq .chezmoi.os "darwin" }}
-config.default_prog = { "zsh", "-c", "nu" }
+config.default_prog = { "zsh", "-c", "~/.pixi/bin/brush" }
 {{ else }}
-config.default_prog = { "nu" }
+config.default_prog = { "brush" }
 {{ end }}
 
 config.window_decorations = "RESIZE"

@@ -1,9 +1,9 @@
 theme = Catppuccin Mocha
 
 {{ if eq .chezmoi.os "darwin" }}
-command = "zsh -c nu"
+command = "zsh -c ~/.pixi/bin/brush"
 {{ else }}
-command = "nu"
+command = "{{ .chezmoi.homeDir }}/.pixi/bin/brush"
 {{ end }}
 
 font-family = "FiraCode Nerd Font Mono"

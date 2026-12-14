@@ -17,6 +17,17 @@ alias c=cargo
 alias v=nvim
 alias bsh=brush
 
+# uutils coreutils: expose each applet as a command (single multicall binary on Windows)
+if command -v coreutils >/dev/null; then
+  for _u in $(coreutils --list); do
+    [ "$_u" = "[" ] && continue
+    # keep brush's own builtins (echo, test, true, ...)
+    [ -z "$(type -t "$_u")" ] && alias "$_u=coreutils $_u"
+  done
+  unset _u
+fi
+
+# yazi setup
 y() {
   local tmp cwd
   tmp="$(mktemp -t "yazi-cwd.XXXXXX")"

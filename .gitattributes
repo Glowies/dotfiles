@@ -1,0 +1,6 @@
+# Always use LF in the working tree, regardless of core.autocrlf on the machine.
+# Chezmoi deploys these files verbatim to shells/tools that choke on CRLF.
+* text=auto eol=lf
+
+# Keep Windows-only scripts as CRLF if you ever need that:
+# *.ps1 text eol=crlf
